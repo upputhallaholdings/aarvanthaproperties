@@ -1,0 +1,449 @@
+/* GLOBAL RESETS AND FONT IMPORT */
+:root {
+    --black: #000000;
+    --dark-grey: #121212;
+    --silver: #AAAAAA;
+    --white: #F0F0F0;
+    --accent-silver: #C0C0C0;
+    --accent-green: #388E3C; /* Subtle nature hint */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--black);
+    color: var(--silver);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--accent-silver);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--white);
+}
+
+/* ===================================================================
+    LANDING PAGE ANIMATION (Super Catchy Design)
+    ===================================================================
+*/
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 1.5s ease-out;
+}
+
+#tree-animation-container {
+    width: 300px;
+    height: 300px;
+    /* Placeholder for the Lottie animation */
+}
+
+#logo-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-silver);
+    letter-spacing: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInLogo 1s forwards 2s; /* Fade in after animation finishes */
+}
+
+@keyframes fadeInLogo {
+    to { opacity: 1; }
+}
+
+/* ===================================================================
+    MAIN APP LAYOUT
+    ===================================================================
+*/
+#app-container {
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--dark-grey);
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent-silver);
+    letter-spacing: 2px;
+}
+
+nav a {
+    margin-left: 25px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Search Section - Highlighting the user focus */
+#search-section {
+    text-align: center;
+    padding: 80px 0 50px;
+}
+
+#search-section h1 {
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.search-bar-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#search-input {
+    width: 70%;
+    max-width: 600px;
+    padding: 15px 20px;
+    border: 2px solid var(--dark-grey);
+    border-right: none;
+    background-color: var(--dark-grey);
+    color: var(--white);
+    font-size: 1rem;
+    border-radius: 8px 0 0 8px;
+    transition: border-color 0.3s;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--accent-silver);
+}
+
+#search-button {
+    padding: 15px 30px;
+    background-color: var(--accent-silver);
+    color: var(--black);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: var(--white);
+}
+
+#quick-filters button {
+    background: var(--dark-grey);
+    color: var(--accent-silver);
+    border: 1px solid var(--accent-silver);
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#quick-filters button:hover,
+#quick-filters button.active {
+    background: var(--accent-silver);
+    color: var(--black);
+}
+
+/* Property Listings */
+#property-listings {
+    padding: 40px 0;
+}
+
+#property-listings h2 {
+    color: var(--white);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--accent-silver);
+    padding-left: 15px;
+}
+
+#listings-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.property-card {
+    background-color: var(--dark-grey);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid #222;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.property-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.property-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.property-card:hover .property-image {
+    transform: scale(1.05);
+}
+
+.property-info {
+    padding: 20px;
+}
+
+.property-title {
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.property-price {
+    color: var(--accent-green);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.property-location {
+    font-size: 0.9rem;
+    color: var(--silver);
+    margin-bottom: 15px;
+}
+
+.property-features span {
+    display: inline-block;
+    background: var(--black);
+    color: var(--accent-silver);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+/* AD Slots */
+.ad-slot {
+    background-color: #330000; /* Dark Red to signify a revenue spot */
+    border: 1px dashed var(--accent-silver);
+    padding: 20px;
+    margin: 40px 0;
+    text-align: center;
+    color: var(--white);
+    font-style: italic;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--dark-grey), transparent);
+    margin: 50px 0;
+}
+
+/* ===================================================================
+    AI ASSISTANT AYLA - Interface (Psychological Trick: Easy, immediate help)
+    ===================================================================
+*/
+#ayla-chat-icon {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--accent-silver);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+    z-index: 900;
+}
+
+#ayla-chat-icon:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+#ayla-chat-icon img {
+    width: 40px;
+    height: 40px;
+}
+
+#ayla-chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 450px;
+    background-color: var(--dark-grey);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    z-index: 901;
+}
+
+.chat-header {
+    background-color: var(--black);
+    color: var(--accent-silver);
+    padding: 15px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--dark-grey);
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: var(--accent-silver);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.chat-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: var(--dark-grey);
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 85%;
+}
+
+.ayla-message {
+    background-color: var(--black);
+    color: var(--white);
+    align-self: flex-start;
+    margin-right: auto;
+    border-bottom-left-radius: 2px;
+}
+
+.user-message {
+    background-color: var(--accent-silver);
+    color: var(--black);
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #333;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--black);
+    border-radius: 20px;
+    background-color: var(--black);
+    color: var(--white);
+}
+
+#send-button {
+    background-color: var(--accent-silver);
+    color: var(--black);
+    border: none;
+    padding: 0 15px;
+    margin-left: 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--dark-grey);
+    margin-top: 50px;
+    font-size: 0.8rem;
+}
+
+footer a {
+    color: var(--accent-green);
+}
+
+/* Utility Class */
+.hidden {
+    display: none !important;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    nav {
+        margin-top: 15px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+    
+    #search-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .search-bar-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    #search-input, #search-button {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 8px;
+    }
+    #search-input {
+        margin-bottom: 10px;
+    }
+    
+    #ayla-chat-window {
+        width: 90%;
+        right: 5%;
+    }
+}

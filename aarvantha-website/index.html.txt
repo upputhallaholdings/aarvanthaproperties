@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarvantha | Elevate Your Investment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div id="tree-animation-container">
+            </div>
+        <div id="logo-text">Aarvantha</div>
+    </div>
+
+    <main id="app-container" class="hidden">
+        
+        <header>
+            <div class="logo">Aarvantha</div>
+            <nav>
+                <a href="#buy">Buy</a>
+                <a href="#rent">Rent</a>
+                <a href="#invest">Invest</a>
+                <a href="#about">About</a>
+            </nav>
+        </header>
+
+        <section id="search-section">
+            <h1>Where will your wealth take root?</h1>
+            <div class="search-bar-container">
+                <input type="text" id="search-input" placeholder="Search like a professional: e.g., 'Flat near metro', 'Plot in nature', 'Mansion'">
+                <button id="search-button">Search</button>
+            </div>
+            <div id="quick-filters">
+                <button data-filter="mansion">Mansion</button>
+                <button data-filter="flat">Apartment</button>
+                <button data-filter="land">Land/Plot</button>
+                <button data-filter="nobroker">No-Broker Options</button>
+            </div>
+        </section>
+
+        <hr class="separator">
+
+        <section class="ad-slot top-ad">
+            <p>🌟 **Google Ad Slot:** Sponsored Investment Opportunities (High-Value Placement)</p>
+        </section>
+
+        <section id="property-listings">
+            <h2>Featured Riches & Hidden Gems</h2>
+            <div id="listings-container" class="grid-view">
+                </div>
+        </section>
+
+        <section class="ad-slot middle-ad">
+            <p>⭐ **Google Ad Slot:** Home Loan/Vastu Services Promotion</p>
+        </section>
+
+    </main>
+    
+    <div id="ayla-chat-icon" title="Ask Ayla">
+        <img src="https://i.ibb.co/L9hV78L/ai-icon.png" alt="AI Icon">
+    </div>
+    
+    <div id="ayla-chat-window" class="hidden">
+        <div class="chat-header">
+            <h3>Ayla: The Aarvantha Intelligence</h3>
+            <button id="close-chat">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-messages">
+            <div class="message ayla-message">Hello! I am Ayla, your dedicated property intelligence. Ask me anything about Aarvantha's listings or real estate.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask Ayla a question...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Aarvantha. All rights reserved. | Contact: <a href="mailto:upputhallaproperties@gmail.com">upputhallaproperties@gmail.com</a></p>
+    </footer>
+    
+    <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+// Sample Property Data (Similar to MagicBricks, 99Acres, NoBroker, etc.)
+// This data will be filtered dynamically by the "Ayla" AI
+const properties = [
+    { id: 1, title: "Opulent Forest Mansion", price: "₹ 50 Cr", location: "Ooty Hills, Nature Retreat", type: "mansion", nobroker: false, keywords: ["mansion", "nature", "luxury", "forest", "investment"] },
+    { id: 2, title: "High-Rise Investment Flat", price: "₹ 1.2 Cr", location: "Mumbai, Near Metro", type: "flat", nobroker: true, keywords: ["flat", "apartment", "nobroker", "metro", "investment"] },
+    { id: 3, title: "Residential Land Plot", price: "₹ 80 Lakh", location: "Pune, Future Growth Zone", type: "land", nobroker: false, keywords: ["land", "plot", "investment", "growth", "nature"] },
+    { id: 4, title: "Silver Coast Apartment", price: "₹ 2.5 Cr", location: "Goa, Beach View", type: "flat", nobroker: false, keywords: ["flat", "apartment", "luxury", "beach", "mansion"] },
+    { id: 5, title: "Modern Villa (Owner Post)", price: "₹ 8 Cr", location: "Bangalore, Tech Hub", type: "mansion", nobroker: true, keywords: ["mansion", "villa", "nobroker", "tech", "modern"] },
+    { id: 6, title: "Farm Land for Development", price: "₹ 4.5 Cr", location: "Hyderabad Outskirts, Nature", type: "land", nobroker: false, keywords: ["land", "plot", "nature", "development", "investment"] },
+    { id: 7, title: "Budget Friendly Flat", price: "₹ 45 Lakh", location: "Chennai Suburb", type: "flat", nobroker: true, keywords: ["flat", "apartment", "nobroker", "budget"] },
+    { id: 8, title: "The 'Old Money' Estate", price: "₹ 120 Cr", location: "Lutyens' Delhi", type: "mansion", nobroker: false, keywords: ["mansion", "luxury", "oldmoney", "investment", "delhi"] },
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- 1. INITIAL ANIMATION & LOAD ---
+    const loadingScreen = document.getElementById('loading-screen');
+    const appContainer = document.getElementById('app-container');
+    const treeContainer = document.getElementById('tree-animation-container');
+
+    // Lottie Animation Setup
+    // This assumes you have a Lottie JSON file named 'silver_tree_growth.json'
+    const anim = lottie.loadAnimation({
+        container: treeContainer,
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        // REPLACE THIS PATH with your actual Lottie JSON file for the silver bushy tree
+        path: 'silver_tree_growth.json' 
+    });
+
+    anim.addEventListener('complete', () => {
+        // Psychological Trick: Sophisticated transition
+        setTimeout(() => {
+            loadingScreen.style.opacity = '0';
+            appContainer.classList.remove('hidden');
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 1500); // Wait for fade-out transition
+        }, 1000); // Hold the final logo for 1 second
+    });
+
+    // --- 2. PROPERTY LISTINGS & SEARCH/FILTER ---
+    const listingsContainer = document.getElementById('listings-container');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-button');
+    const filterButtons = document.querySelectorAll('#quick-filters button');
+
+    const renderListings = (list) => {
+        listingsContainer.innerHTML = ''; // Clear previous listings
+        if (list.length === 0) {
+            listingsContainer.innerHTML = '<p class="no-results" style="color:var(--accent-silver); padding: 50px; text-align: center;">Ayla found no properties matching your query. Try a broader search!</p>';
+            return;
+        }
+
+        list.forEach(prop => {
+            const card = document.createElement('div');
+            card.className = 'property-card';
+            card.innerHTML = `
+                <div class="property-image-container">
+                    <img src="https://picsum.photos/id/${10 + prop.id}/400/200" alt="${prop.title}" class="property-image">
+                </div>
+                <div class="property-info">
+                    <h3 class="property-title">${prop.title}</h3>
+                    <p class="property-price">${prop.price}</p>
+                    <p class="property-location">${prop.location}</p>
+                    <div class="property-features">
+                        <span>${prop.type.toUpperCase()}</span>
+                        <span>${prop.nobroker ? 'NoBroker' : 'Broker Listed'}</span>
+                    </div>
+                </div>
+            `;
+            listingsContainer.appendChild(card);
+        });
+    };
+
+    const filterListings = (query, filterType = 'all') => {
+        const keywords = query.toLowerCase().split(/\s*,\s*|\s+/).filter(k => k.length > 2);
+        
+        const filtered = properties.filter(prop => {
+            let matchesKeywords = true;
+            if (keywords.length > 0) {
+                // Check if ALL keywords are present in the property's keywords
+                matchesKeywords = keywords.every(keyword => prop.keywords.includes(keyword));
+            }
+
+            let matchesType = true;
+            if (filterType !== 'all') {
+                if (filterType === 'nobroker') {
+                    matchesType = prop.nobroker === true;
+                } else {
+                    matchesType = prop.type === filterType;
+                }
+            }
+
+            return matchesKeywords && matchesType;
+        });
+
+        renderListings(filtered);
+    };
+
+    // Initial render
+    renderListings(properties);
+
+    // Event listeners for search and quick filters
+    searchButton.addEventListener('click', () => filterListings(searchInput.value));
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            filterListings(searchInput.value);
+        }
+    });
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // UI Update (Psychological Trick: Active State)
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Execute Filter
+            const filterValue = button.getAttribute('data-filter');
+            filterListings('', filterValue);
+        });
+    });
+
+
+    // --- 3. AYLA AI CHAT INTEGRATION ---
+    const chatIcon = document.getElementById('ayla-chat-icon');
+    const chatWindow = document.getElementById('ayla-chat-window');
+    const closeChatButton = document.getElementById('close-chat');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('user-input');
+    const sendButton = document.getElementById('send-button');
+
+    chatIcon.addEventListener('click', () => {
+        chatWindow.classList.toggle('hidden');
+        chatIcon.style.opacity = chatWindow.classList.contains('hidden') ? '1' : '0';
+    });
+
+    closeChatButton.addEventListener('click', () => {
+        chatWindow.classList.add('hidden');
+        chatIcon.style.opacity = '1';
+    });
+    
+    // Core AI Logic for Ayla (Front-end only)
+    const aylaResponse = (text) => {
+        // Simple NLP simulation using keywords
+        text = text.toLowerCase();
+        let response = "I'm sorry, I am Ayla, your property intelligence. I am designed to assist with property search and filtering. Can you ask me about **'Mansion', 'NoBroker', 'Land', or search filters**?";
+
+        if (text.includes("mansion") || text.includes("luxury")) {
+            response = "Absolutely! I can show you our most luxurious estates and mansions. Filtering listings now. (Check the main property grid!)";
+            filterListings('', 'mansion');
+        } else if (text.includes("nobroker") || text.includes("owner")) {
+            response = "Smart choice! Filtering for properties posted directly by owners to save you brokerage fees. (Check the main property grid!)";
+            filterListings('', 'nobroker');
+        } else if (text.includes("land") || text.includes("plot")) {
+            response = "Understood. Land and plots are the true long-term investments. Filtering to show available land parcels. (Check the main property grid!)";
+            filterListings('', 'land');
+        } else if (text.includes("help") || text.includes("search")) {
+            response = "I can filter our listings! Try typing a keyword into the main search bar like 'Nature', 'Metro', or 'Investment' and press Search. Then, check the results!";
+        } else if (text.includes("contact") || text.includes("email")) {
+            response = "You can reach the Aarvantha team at **upputhallaproperties@gmail.com**. Your query is important to us!";
+        } else if (text.includes("crash")) {
+             response = "My core programming is built for stability and speed. Rest assured, Aarvantha is engineered to be crash-proof for a seamless experience.";
+        }
+
+        return response;
+    };
+
+
+    const sendMessage = () => {
+        const userText = chatInput.value.trim();
+        if (userText === "") return;
+
+        // 1. Add user message
+        const userMessageDiv = document.createElement('div');
+        userMessageDiv.className = 'message user-message';
+        userMessageDiv.textContent = userText;
+        chatMessages.appendChild(userMessageDiv);
+        
+        // Clear input and scroll
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // 2. Get and add Ayla's response (Delayed for psychological effect)
+        setTimeout(() => {
+            const aylaText = aylaResponse(userText);
+            const aylaMessageDiv = document.createElement('div');
+            aylaMessageDiv.className = 'message ayla-message';
+            aylaMessageDiv.innerHTML = aylaText; 
+            chatMessages.appendChild(aylaMessageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 800);
+    };
+
+    sendButton.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+});
